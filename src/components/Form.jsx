@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-const Form = ({ handleAdd }) => {
+const Form = ({ onAdd }) => {
   const [isOpen, setIsOpen] = useState(false)
   const [accountType, setAccountType] = useState('')
 
@@ -19,12 +19,31 @@ const Form = ({ handleAdd }) => {
     setIsOpen(false)
   }
 
-  const handleSubmit = () => {
+  const handleSubmit = (event) => {
+    event.preventDefault();
+
+    if (!accountType) {
+      alert('Please select an account type.');
+      return
+    }
+
+    const form = event.currentTarget;
+    const fields = new FormData(form);
+
+    onAdd({
+      id: crypto.randomUUID(),
+      customerName: fields.get('customerName').trim(),
+      accountNumber: fields.get('accountNumber'),
+      accountType
+    })
+
+    form.reset();
+    setAccountType('');
 
   }
 
   return (
-    <form className="space-y-4 rounded-xl border border-bank-border bg-bank-surface p-4">
+    <form onSubmit={handleSubmit} className="space-y-4 rounded-xl border border-bank-border bg-bank-surface p-4">
       <h2 className="text-lg font-semibold text-slate-900">Add an account</h2>
 
       <div className="space-y-1">
