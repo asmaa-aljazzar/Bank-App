@@ -80,7 +80,7 @@ const Main = () => {
           </h2>
 
           <div className="grid gap-4 sm:grid-cols-2">
-            {state.accounts.map((account) => (
+            {state.accounts.toReversed().map((account) => (
               <Card account={account} onDelete={() => handleDelete(account.id)} />
             ))}
           </div>
