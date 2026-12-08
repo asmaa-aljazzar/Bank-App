@@ -1,16 +1,18 @@
-const Header = ({ userName }) => {
+import { Link } from "react-router-dom"
+
+const Header = () => {
     return (
         <header className="bg-bank-primary px-6 py-4 text-white">
             <nav>
                 <ul className="flex list-none items-center gap-9">
                     <li className="font-bold">BANKAK</li>
                     <li>
-                        <a href="/" className="hover:underline">
+                        <Link to="/" className="hover:underline mx-5">
                             Home
-                        </a>
-                    </li>
-                    <li className="ms-[70%]">
-                        Welcome Back {userName}
+                        </Link>
+                        <Link to="/add-account" className="hover:underline">
+                            Add Account
+                        </Link>
                     </li>
                 </ul>
             </nav>

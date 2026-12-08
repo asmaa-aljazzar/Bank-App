@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme {
-  --color-bank-primary: #1e3a8a;
+  --color-bank-primary: #ff2e98;
   --color-bank-surface: #f8fafc;
   --color-bank-muted: #475569;
   --color-bank-border: #e2e8f0;
