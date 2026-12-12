@@ -1,25 +1,31 @@
-import { useContext, useEffect } from 'react';
+import { useContext } from 'react';
 import Card from './Card'
-import AccountsContext from '../context/AccountsContext';
+import BankContext from '../context/BankContext';
+import api from "../../app"
 
 
 
 const Main = () => {
-  const { state, setState } = useContext(AccountsContext);
-  // When Add or Delete happened, the data will be saved in the localStorage immediately.
-  useEffect(() => {
-    localStorage.setItem('bank-app-accounts', JSON.stringify(state.accounts))
-  }, [state.accounts]);
+  const { state, setState } = useContext(BankContext);
 
-  const handleDelete = (id) => {
-    const reminingAccounts = state.accounts.filter(
-      (account) => account.id !== id
-    )
+  const handleDelete = async (id) => {
+    try {
 
-    setState({
-      accounts: reminingAccounts,
-      numberOfAccounts: reminingAccounts.length
-    })
+      await api.delete(`/accounts/${id}`);
+
+      const reminingAccounts = state.accounts.filter(
+        (account) => account.id !== id
+      )
+
+      setState({
+        accounts: reminingAccounts,
+        numberOfAccounts: reminingAccounts.length
+      })
+    } catch (err) {
+      console.error(err);
+      alert("Failed to delete account");
+    }
+
   }
 
   return (
@@ -32,7 +38,7 @@ const Main = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {state.accounts.toReversed().map((account) => (
-              <Card account={account} onDelete={() => handleDelete(account.id)} />
+              <Card key={account.id} account={account} onDelete={() => handleDelete(account.id)} />
             ))}
           </div>
         </section>
