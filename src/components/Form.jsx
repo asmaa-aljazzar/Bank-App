@@ -1,6 +1,8 @@
-import { useState } from 'react'
+import { useState, } from 'react'
+import { useNavigate } from 'react-router-dom';
 
 const Form = ({ onAdd }) => {
+  const navigate = useNavigate();
   const [isOpen, setIsOpen] = useState(false)
   const [accountType, setAccountType] = useState('')
 
@@ -39,7 +41,8 @@ const Form = ({ onAdd }) => {
 
     form.reset();
     setAccountType('');
-
+    
+    navigate ("/");
   }
 
   return (

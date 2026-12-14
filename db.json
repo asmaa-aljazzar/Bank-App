@@ -109,10 +109,10 @@
       "accountType": "Savings"
     },
     {
-      "id": "c19rseDzvzo",
-      "customerName": "jkhiuhiuhiou",
-      "accountNumber": "6576464",
-      "accountType": "Student accounts"
+      "id": "_GFUtFDydXI",
+      "customerName": "Malak",
+      "accountNumber": "576890",
+      "accountType": "Savings"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"
